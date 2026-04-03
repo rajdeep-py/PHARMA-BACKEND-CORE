@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from db import init_db
+from routes.about_us.about_us_routes import router as about_us_router
 from routes.privacy_policy.privacy_policy_routes import router as privacy_policy_router
 from routes.terms_conditions.terms_conditions_routes import router as terms_conditions_router
 
@@ -53,6 +54,7 @@ def health_check():
 
 app.include_router(terms_conditions_router)
 app.include_router(privacy_policy_router)
+app.include_router(about_us_router)
 
 
 if __name__ == "__main__":

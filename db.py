@@ -85,6 +85,7 @@ def init_db() -> None:
 	ensure_database_exists()
 
 	# Import models so they're registered with SQLAlchemy metadata
+	from models.about_us.about_us_models import AboutUs  # noqa: F401
 	from models.privacy_policy.privacy_policy_models import PrivacyPolicy  # noqa: F401
 	from models.terms_conditions.terms_conditions_models import TermsConditions  # noqa: F401
 	from models.base import create_tables
